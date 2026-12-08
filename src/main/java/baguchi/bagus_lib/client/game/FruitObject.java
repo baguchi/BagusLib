@@ -141,10 +141,10 @@ public class FruitObject {
                 FruitObject fruitObject1 = new FruitObject(fruit1);
                 fruitObject1.setPos(this.getPosition().add(center2Center.negate()));
                 fruitObjects.add(fruitObject1);
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.GOLDEN_DANDELION_USE), 1F, 0.65F));
             }
             fruitObjects.remove(this);
             fruitObjects.remove(fruitObject);
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.GOLDEN_DANDELION_USE), 1F, 0.65F));
 
             return this.fruit.getScore();
         }
