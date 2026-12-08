@@ -3,8 +3,6 @@ package baguchi.bagus_lib.client;
 import baguchi.bagus_lib.BagusLib;
 import baguchi.bagus_lib.client.overlay.DialogOverlay;
 import baguchi.bagus_lib.client.render.MiniBaguModel;
-import baguchi.bagus_lib.client.render.MiniBaguRenderer;
-import baguchi.bagus_lib.register.ModEntities;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,10 +14,6 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 
 @EventBusSubscriber(modid = BagusLib.MODID, value = Dist.CLIENT)
 public class ClientRegistrar {
-    @SubscribeEvent
-    public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.MINI_BAGU.get(), MiniBaguRenderer::new);
-    }
 
     @SubscribeEvent
     public static void registerLayerDefinition(EntityRenderersEvent.RegisterLayerDefinitions event) {

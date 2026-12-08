@@ -1,7 +1,6 @@
 package baguchi.bagus_lib.entity.goal;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -68,7 +67,7 @@ public class ManyAnimateAttackGoal extends MeleeAttackGoal {
             }
         }
         if (this.attack) {
-            this.attackTicks = Mth.clamp(this.attackTicks + 1, 0, this.attackLength);
+            this.attackTicks = Math.clamp(this.attackTicks + 1, 0, this.attackLength);
         } else {
             this.attackTicks = 0;
         }

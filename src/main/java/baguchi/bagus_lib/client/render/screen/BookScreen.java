@@ -6,10 +6,10 @@ import baguchi.bagus_lib.client.render.book.BookAccess;
 import baguchi.bagus_lib.client.render.book.component.BookComponentDefinition;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -153,10 +153,10 @@ public class BookScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int i, int j, float f) {
-        super.extractBackground(graphics, i, j, f);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         if (bookOpened()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, book.background(), getBaseX(), getBaseY(), 0, 0, book.width(), book.height(), book.width(), book.height());
+            graphics.blit(GuiPipeline.TEXTURED, book.background(), getBaseX(), getBaseY(), 0, 0, book.width(), book.height(), book.width(), book.height());
             BookComponentDefinition left = getCurrentComponent(true);
             BookComponentDefinition right = getCurrentComponent(false);
             if (left != null) {
@@ -172,11 +172,12 @@ public class BookScreen extends Screen {
                         mouseX, mouseY);
             }
         } else if (currentPage < 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, book.cover(), getBaseX() + book.width() / 2, getBaseY(), 0, 0, book.width() / 2, book.height(), book.width() / 2, book.height());
+            graphics.blit(GuiPipeline.TEXTURED, book.cover(), getBaseX() + book.width() / 2, getBaseY(), 0, 0, book.width() / 2, book.height(), book.width() / 2, book.height());
         } else {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, book.backCover(), getBaseX(), getBaseY(), 0, 0, book.width() / 2, book.height(), book.width() / 2, book.height());
+            graphics.blit(GuiPipeline.TEXTURED, book.backCover(), getBaseX(), getBaseY(), 0, 0, book.width() / 2, book.height(), book.width() / 2, book.height());
         }
     }
+
 
     @Override
     public boolean isPauseScreen() {
@@ -264,8 +265,8 @@ public class BookScreen extends Screen {
 
     private void updateVisibility() {
         boolean visible = bookOpened();
-        leftButton.visible = visible;
-        rightButton.visible = visible;
+        leftButton.setVisible(visible);
+        rightButton.setVisible(visible);
     }
 
     private List<BookComponentDefinition> getComponents() {

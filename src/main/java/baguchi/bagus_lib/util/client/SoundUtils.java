@@ -9,6 +9,6 @@ import net.minecraft.sounds.SoundEvent;
 public class SoundUtils {
 
     public static void playClientSound(Holder<SoundEvent> soundEvent) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(soundEvent.value(), 1.0F, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(soundEvent, 1.0F, 1.0F));
     }
 }

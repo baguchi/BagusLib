@@ -81,7 +81,7 @@ public class DialogType {
 
     public DialogHandler.DrawString beginString(GuiGraphicsExtractor guiGraphics, double lastTick, double perTick, Font font, String string2, int i, int j2) {
         List<FormattedText> list = font.getSplitter().splitLines(string2, j2, Style.EMPTY);
-        String string22 = list.stream().map(FormattedText::getString).collect(Collectors.joining("\n"));
+        String string22 = list.stream().map(FormattedText::toString).collect(Collectors.joining("\n"));
         return new DialogHandler.DrawString(lastTick, perTick, string22, (string, j, k) -> {
             String[] strings = string.split("\\r?\\n");
             int l = k;

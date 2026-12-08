@@ -39,7 +39,7 @@ public class CameraHolder {
 
     private void preTick(ViewportEvent.ComputeCameraAngles event) {
 
-        float dist = (float) Mth.clamp((float) this.distance / this.getPos().pos().distanceToSqr(event.getCamera().position()), 0F, 1F);
+        float dist = (float) Math.clamp((float) this.distance / this.getPos().pos().distanceToSqr(event.getCamera().position()), 0F, 1F);
         float leftTick = ((float) this.getDuration() / (float) this.time);
 
         if (this.getPos().pos().distanceToSqr(event.getCamera().position()) < this.distance * this.distance && event.getCamera().entity().level().dimension() == this.getPos().dimension()) {

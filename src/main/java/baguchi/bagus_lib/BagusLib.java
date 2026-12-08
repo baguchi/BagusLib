@@ -1,5 +1,6 @@
 package baguchi.bagus_lib;
 
+import baguchi.bagus_lib.client.ModEntityRenderers;
 import baguchi.bagus_lib.client.dialog.DialogType;
 import baguchi.bagus_lib.command.DialogCommand;
 import baguchi.bagus_lib.item.ModItems;
@@ -40,6 +41,9 @@ public class BagusLib {
 
         ModItems.ITEM_REGISTRY.register(modEventBus);
         ModEntities.ENTITIES_REGISTRY.register(modEventBus);
+        if (dist.isClient()) {
+            ModEntityRenderers.ENTITIES_RENDER_REGISTRY.register(modEventBus);
+        }
         ModStructureProcessorTypes.PROCESSOR_TYPE.register(modEventBus);
         ModLootModifiers.LOOT_MODIFIERS.register(modEventBus);
         ModSensors.SENSOR_TYPES.register(modEventBus);

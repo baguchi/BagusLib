@@ -49,7 +49,7 @@ public class SmartNodeEvaluator extends WalkNodeEvaluator {
                         && verticalDeltaLimit > 0
                         && (pathtype != PathType.FENCE || this.canWalkOverFences())
                         && pathtype != PathType.UNPASSABLE_RAIL
-                        && pathtype != PathType.TRAPDOOR
+                        && pathtype != PathType.DROP_DOWN
                         && pathtype != PathType.POWDER_SNOW) {
                     //node = this.tryJumpOn(x, y, z, verticalDeltaLimit, nodeFloorLevel, direction, pathType, blockpos$mutableblockpos);
 

@@ -1,8 +1,8 @@
 package baguchi.bagus_lib.client.render.book;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.CommonComponents;
@@ -21,16 +21,17 @@ public class BaguPageButton extends Button {
         this.playTurnSound = turnSound;
     }
 
+
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor, int i, int i1, float v) {
-        guiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, isForward ? book.rightButton() : book.leftButton(), this.getX(), this.getY(), 0, 0, book.buttonWidth(), book.buttonHeight(), book.buttonWidth(), book.buttonHeight());
+    protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor) {
+        guiGraphicsExtractor.blit(GuiPipeline.TEXTURED, isForward ? book.rightButton() : book.leftButton(), this.getX(), this.getY(), 0, 0, book.buttonWidth(), book.buttonHeight(), book.buttonWidth(), book.buttonHeight());
 
     }
 
     @Override
     public void playDownSound(SoundManager soundManager) {
         if (this.playTurnSound) {
-            soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+            soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
         }
     }
 }

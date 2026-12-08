@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2fStack;
 
@@ -45,7 +45,7 @@ public class ImageDialogType extends DialogType {
             poseStack.pushMatrix();
             poseStack.translate(0, y);
             poseStack.scale(this.dialogueOption.scaleX(), this.dialogueOption.scaleY());
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, image.get(), 0, 0, this.textureSizeX, this.textureSizeY);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, image.get(), 0, 0, this.textureSizeX, this.textureSizeY);
             poseStack.popMatrix();
         }
     }

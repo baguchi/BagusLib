@@ -7,13 +7,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
@@ -67,7 +67,7 @@ public class WaterMelonCraft {
                     fruitObject.setPos(new Vector2f(fallingX, 1));
                     fruitObjects.add(fruitObject);
                     tossFruit = null;
-                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ITEM_PICKUP, 1.0F, 0.7F));
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.ITEM_PICKUP), 1.0F, 0.7F));
                 }
             }
 
@@ -149,7 +149,7 @@ public class WaterMelonCraft {
     private float restrictX(float xIn) {
         float scale = WIDTH;
 
-        xIn = Mth.clamp(xIn, 0, scale);
+        xIn = Math.clamp(xIn, 0, scale);
         return xIn;
     }
 
@@ -192,7 +192,7 @@ public class WaterMelonCraft {
         gui.pose().translate(-f / 2F, -f / 2F);
         //stack.mulPose(fruit.getRotation());
         gui.pose().translate(offsetX, offsetY);
-        gui.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, 0, 0, (int) (f * 2F), (int) (f * 2F), i);
+        gui.blitSprite(GuiPipeline.TEXTURED, sprite, 0, 0, (int) (f * 2F), (int) (f * 2F), i);
         gui.pose().popMatrix();
     }
 

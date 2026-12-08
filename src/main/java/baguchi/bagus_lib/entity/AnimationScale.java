@@ -26,9 +26,9 @@ public class AnimationScale {
     public void tick(Entity entity) {
         this.animationScale0 = this.animationScale;
         if (flag) {
-            this.animationScale = Mth.clamp(this.animationScale + amount, 0.0F, 1.0F);
+            this.animationScale = Math.clamp(this.animationScale + amount, 0.0F, 1.0F);
         } else {
-            this.animationScale = Mth.clamp(this.animationScale - amount, 0.0F, 1.0F);
+            this.animationScale = Math.clamp(this.animationScale - amount, 0.0F, 1.0F);
         }
     }
 

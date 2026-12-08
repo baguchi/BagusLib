@@ -4,7 +4,7 @@ import baguchi.bagus_lib.client.render.book.BookAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -56,7 +56,7 @@ public class DisplayBookComponent extends BookComponent {
     @Override
     public void render(BookAccess access, GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY) {
         for (ImageDisplay display : imageDisplays) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, display.location(), x + display.x(), y + display.y(), 0, 0, display.width(), display.height(), display.width(), display.height());
+            graphics.blit(GuiPipeline.TEXTURED, display.location(), x + display.x(), y + display.y(), 0, 0, display.width(), display.height(), display.width(), display.height());
         }
         for (EntityDisplay display : entityDisplays) {
             if (!entities.containsKey(display) && Minecraft.getInstance().level != null) {

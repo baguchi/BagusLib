@@ -10,10 +10,11 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -32,9 +33,9 @@ public class DialogCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> p_138061_, CommandBuildContext p_214450_) {
         LiteralCommandNode<CommandSourceStack> literalcommandnode = p_138061_.register(
-                Commands.literal("bagus_lib").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(Commands.literal("dialog")
+                Commands.literal("bagus_lib").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(Commands.literal("dialog")
                         .then(
-                                Commands.argument("targets", EntityArgument.players()).then(Commands.argument("dialog_type", ResourceKeyArgument.key(DialogRegister.REGISTRY_KEY)).executes(p_248155_ -> {
+                                Commands.argument("targets", EntityArgument.players()).then(Commands.argument("dialog_type", ResourceArgument.resource(DialogRegister.REGISTRY_KEY)).executes(p_248155_ -> {
 
                                             Collection<ServerPlayer> collection = EntityArgument.getPlayers(p_248155_, "targets");
 
@@ -47,7 +48,7 @@ public class DialogCommand {
                                 )
                         )));
         LiteralCommandNode<CommandSourceStack> literalcommandnode4 = p_138061_.register(
-                Commands.literal("bagus_lib").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(Commands.literal("remove_all_dialog")
+                Commands.literal("bagus_lib").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(Commands.literal("remove_all_dialog")
                         .then(
                                 Commands.argument("targets", EntityArgument.players()).executes(p_248155_ -> {
                                     Collection<ServerPlayer> collection = EntityArgument.getPlayers(p_248155_, "targets");

@@ -26,14 +26,13 @@ public class WaterMelonScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        this.scroll = Math.max(0.0F, this.scroll + partialTick * this.scrollSpeed);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        this.scroll = Math.max(0.0F, this.scroll + graphics.partialTicks() * this.scrollSpeed);
         if (aprilFoolsWaterMelonCraft == null) {
             aprilFoolsWaterMelonCraft = new WaterMelonCraft();
         } else {
-            aprilFoolsWaterMelonCraft.render(this, graphics, partialTick);
+            aprilFoolsWaterMelonCraft.render(this, graphics, graphics.partialTicks());
         }
     }
-
 }

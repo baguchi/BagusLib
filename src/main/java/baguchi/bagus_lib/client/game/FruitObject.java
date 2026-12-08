@@ -2,6 +2,7 @@ package baguchi.bagus_lib.client.game;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import org.joml.Vector2f;
@@ -140,7 +141,7 @@ public class FruitObject {
                 FruitObject fruitObject1 = new FruitObject(fruit1);
                 fruitObject1.setPos(this.getPosition().add(center2Center.negate()));
                 fruitObjects.add(fruitObject1);
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.GOLDEN_DANDELION_USE, 1F, 0.65F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.GOLDEN_DANDELION_USE), 1F, 0.65F));
             }
             fruitObjects.remove(this);
             fruitObjects.remove(fruitObject);

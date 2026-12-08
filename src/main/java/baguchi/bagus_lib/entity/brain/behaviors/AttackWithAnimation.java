@@ -3,7 +3,6 @@ package baguchi.bagus_lib.entity.brain.behaviors;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -76,7 +75,7 @@ public class AttackWithAnimation<E extends PathfinderMob> extends Behavior<E> {
             }
         }
         if (this.attack) {
-            this.attackTicks = Mth.clamp(this.attackTicks + 1, 0, this.attackLength);
+            this.attackTicks = Math.clamp(this.attackTicks + 1, 0, this.attackLength);
         } else {
             this.attackTicks = 0;
         }
