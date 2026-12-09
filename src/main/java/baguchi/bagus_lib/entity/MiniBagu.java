@@ -1,7 +1,6 @@
 package baguchi.bagus_lib.entity;
 
 import baguchi.bagus_lib.entity.path.node.SmartNodeEvaluator;
-import baguchi.bagus_lib.util.CollideUtil;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -68,13 +67,13 @@ public class MiniBagu extends PathfinderMob implements ISmartJump {
     @Override
     public void tick() {
         super.tick();
-        CollideUtil.collideEntities(this);
+        //CollideUtil.collideEntities(this);
     }
 
     /*
      * Collide Util Start
      */
-    @Override
+    /*@Override
     public boolean canBeCollidedWith(@org.jspecify.annotations.Nullable Entity other) {
         return this.isAlive();
     }
@@ -91,7 +90,7 @@ public class MiniBagu extends PathfinderMob implements ISmartJump {
 
     public static boolean canAnotherCollide(Entity vehicle, Entity entity) {
         return (entity.canBeCollidedWith(vehicle)) && !vehicle.isPassengerOfSameVehicle(entity);
-    }
+    }*/
     /*
      * Collide Util Finished
      */
