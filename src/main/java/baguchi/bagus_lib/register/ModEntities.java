@@ -2,7 +2,6 @@ package baguchi.bagus_lib.register;
 
 import baguchi.bagus_lib.BagusLib;
 import baguchi.bagus_lib.entity.MiniBagu;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -20,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(modid = BagusLib.MODID)
 public class ModEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITIES_REGISTRY = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, BagusLib.MODID);
+    public static final DeferredRegister<EntityType<?>> ENTITIES_REGISTRY = DeferredRegister.createEntities(BagusLib.MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<MiniBagu>> MINI_BAGU = ENTITIES_REGISTRY.register("mini_bagu", () -> EntityType.Builder.of(MiniBagu::new, MobCategory.CREATURE).sized(0.6F, 0.6F).build(prefix("mini_bagu")));
 
