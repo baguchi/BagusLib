@@ -8,7 +8,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 
@@ -30,7 +30,7 @@ public class ClientRegistrar {
     }
 
     @SubscribeEvent
-    public static void overlayRegister(RegisterGuiLayersEvent event) {
+    public static void overlayRegister(RegisterHudLayersEvent event) {
         event.registerAboveAll(Identifier.fromNamespaceAndPath(BagusLib.MODID, "dialog"), new DialogOverlay());
     }
 

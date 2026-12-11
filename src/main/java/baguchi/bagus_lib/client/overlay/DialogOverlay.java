@@ -4,9 +4,9 @@ import baguchi.bagus_lib.util.DialogHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.WinScreen;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class DialogOverlay implements GuiLayer {
+public class DialogOverlay implements HudLayer {
 
     @Override
     public void render(GuiGraphicsExtractor guiGraphics) {
